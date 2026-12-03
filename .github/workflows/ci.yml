@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            rust: "1.85.0"
+          - runner: ubuntu-24.04-arm
+            rust: stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "${{ matrix.rust }}" --profile minimal
+      - name: Check Rust formatting
+        if: matrix.rust == 'stable'
+        run: |
+          rustup component add --toolchain stable rustfmt
+          cargo +stable fmt --all -- --check
+      - name: Check shell syntax
+        run: |
+          for script in scripts/*.sh; do sh -n "$script" || exit; done
+      - name: Test workspace
+        run: cargo +${{ matrix.rust }} test --workspace --locked
+      - name: Analyze example reports
+        run: cargo +${{ matrix.rust }} run --locked -p lr2021-tool -- analyze --tx examples/tx.json --rx examples/rx.json
+      - name: Build release binaries
+        if: matrix.rust == 'stable'
+        run: cargo +stable build --workspace --release --locked

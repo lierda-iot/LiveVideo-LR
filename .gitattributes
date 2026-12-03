@@ -1,0 +1,2 @@
+# Preserve the upstream byte representation, including its original line endings.
+crates/lr2021-sys/vendor/lr20xx_driver/** -text whitespace=-blank-at-eol,-blank-at-eof

@@ -1,0 +1,18 @@
+[Unit]
+Description=LR2021 captive configuration portal
+After=NetworkManager.service dnsmasq.service
+Wants=NetworkManager.service dnsmasq.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/lr2021-config portal
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

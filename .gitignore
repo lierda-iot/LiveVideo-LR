@@ -1,0 +1,8 @@
+/target/
+.DS_Store
+*.json
+!examples/*.json
+
+/usp-branch-v1.1.2-feature-202604/
+/usp/
+/wp35/

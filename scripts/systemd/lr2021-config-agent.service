@@ -1,0 +1,21 @@
+[Unit]
+Description=LR2021 TX configuration agent
+After=NetworkManager.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/lr2021-config agent
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+IPAddressAllow=127.0.0.1
+IPAddressAllow=192.168.4.1
+IPAddressDeny=any
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

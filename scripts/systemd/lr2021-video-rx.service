@@ -1,0 +1,23 @@
+[Unit]
+Description=LR2021 FLRC DSI video receiver
+After=local-fs.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=-/etc/default/lr2021-video-rx
+Environment=LR2021_TOOL=/usr/local/bin/lr2021-tool
+WorkingDirectory=/var/lib/lr2021
+StateDirectory=lr2021
+RuntimeDirectory=lr2021
+ExecStart=/usr/local/libexec/lr2021/video-rx.sh
+Restart=always
+RestartSec=2
+KillMode=control-group
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

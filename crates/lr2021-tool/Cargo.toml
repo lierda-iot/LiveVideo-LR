@@ -1,0 +1,20 @@
+[package]
+name = "lr2021-tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "lr2021-tool"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+lr2021-linux = { path = "../lr2021-linux" }
+lr2021-sys = { path = "../lr2021-sys" }
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true

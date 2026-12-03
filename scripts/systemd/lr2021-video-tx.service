@@ -1,0 +1,22 @@
+[Unit]
+Description=LR2021 FLRC camera video transmitter
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=-/etc/default/lr2021-video-tx
+Environment=LR2021_TOOL=/usr/local/bin/lr2021-tool
+WorkingDirectory=/var/lib/lr2021
+StateDirectory=lr2021
+RuntimeDirectory=lr2021
+ExecStart=/usr/local/libexec/lr2021/video-tx.sh
+Restart=always
+RestartSec=2
+KillMode=control-group
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

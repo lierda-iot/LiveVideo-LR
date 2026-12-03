@@ -1,0 +1,15 @@
+[package]
+name = "lr2021-sys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+links = "lr20xx-driver"
+build = "build.rs"
+
+[dependencies]
+thiserror.workspace = true
+
+[build-dependencies]
+cc = "1.2"
